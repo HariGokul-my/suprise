@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 50%, #ffa5a5 100%);
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .heart-particle {
+            position: absolute;
+            animation: float-up 5s ease-out forwards;
+            color: rgba(255, 20, 147, 0.9);
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(50vh) rotate(180deg) scale(1.2);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .love-burst {
+            position: absolute;
+            font-size: 30px;
+            animation: love-burst 2s ease-out forwards;
+        }
+        
+        @keyframes love-burst {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.5) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg flex items-center justify-center p-4 overflow-hidden">
+    <div class="text-center fade-in-up">
+        <div class="mb-8 float">
+            <svg class="w-32 h-32 mx-auto text-white heartbeat" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+            </svg>
+        </div>
+        
+        <h1 class="text-6xl font-bold text-white mb-6 drop-shadow-lg">
+            I Love You! Ramya ❤️
+        </h1>
+        
+        <p class="text-2xl text-white mb-8 drop-shadow-md">
+            You made my heart skip a beat!
+        </p>
+        
+        <div class="flex gap-4 justify-center">
+            <button onclick="window.location.href='valentine.html'" class="bg-white text-red-500 hover:bg-red-50 font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg relative">
+                More Love 💕
+                <div class="absolute -top-3 -right-2 bg-yellow-400 text-xs px-2 py-1 rounded-full animate-pulse">
+                    Please click me!
+                </div>
+            </button>
+        </div>
+        
+        <div class="mt-12 text-white text-lg">
+            <p class="mb-2">Together forever 🌟</p>
+            <p class="text-sm opacity-75">Created with love just for you</p>
+        </div>
+    </div>
+    
+    <div id="heartContainer" class="fixed inset-0 pointer-events-none"></div>
+
+    <script>
+        function createHeartBurst() {
+            const container = document.getElementById('heartContainer');
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            
+            // Create burst of hearts from center
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'love-burst';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.transform = 'translate(-50%, -50%)';
+                    
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 2000);
+                }, i * 50);
+            }
+            
+            // Create floating hearts continuously
+            function createFloatingHeart() {
+                const container = document.getElementById('heartContainer');
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.textContent = '💕';
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.top = Math.random() * window.innerHeight + 'px';
+                heart.style.fontSize = (Math.random() * 15 + 20) + 'px';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+            
+            // Create hearts periodically
+            setInterval(createFloatingHeart, 300);
+            
+            // Create floating background hearts
+            function createBackgroundHearts() {
+                const container = document.getElementById('heartContainer');
+                const symbols = ['💕', '❤️', '💖'];
+                
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart-particle';
+                        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                        heart.style.left = Math.random() * window.innerWidth + 'px';
+                        heart.style.top = Math.random() * window.innerHeight + 'px';
+                        heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                        heart.style.opacity = '0.3';
+                        
+                        container.appendChild(heart);
+                        
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 8000);
+                    }, i * 200);
+                }
+            }
+            
+            // Initial effects
+            setTimeout(createHeartBurst, 500);
+            setInterval(createBackgroundHearts, 2000);
+        }
+        
+        // Create initial heart burst
+        setTimeout(createHeartBurst, 500);
+    </script>
+</body>
+</html>

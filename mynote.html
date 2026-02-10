@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Note - Heartfelt Message</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        .note-bg {
+            background: linear-gradient(135deg, #FF69B4 0%, #FFB6C1 25%, #FFC0CB 50%, #FF1493 75%, #FF69B4 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 12s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .sparkle {
+            position: absolute;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                         0 0 40px rgba(255, 105, 180, 0.6),
+                         0 0 60px rgba(255, 105, 180, 0.4);
+        }
+        
+        .note-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 3px solid #FF1493;
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.3);
+        }
+        
+        /* Custom scrollbar styling */
+        body::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        body::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, #FF1493 0%, #FF69B4 100%);
+            border-radius: 10px;
+        }
+        
+        body::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FF1493 0%, #FF69B4 100%);
+            border-radius: 10px;
+            border: 2px solid #fff;
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+        }
+        
+        body::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #FF69B4 0%, #FF1493 100%);
+            box-shadow: 0 0 15px rgba(255, 20, 147, 0.8);
+        }
+        
+        body::-webkit-scrollbar-thumb:active {
+            background: linear-gradient(180deg, #FF1493 0%, #FF69B4 100%);
+            box-shadow: 0 0 20px rgba(255, 20, 147, 1);
+        }
+        
+        /* Firefox scrollbar */
+        body {
+            scrollbar-width: 12px;
+            scrollbar-color: #FF1493 #FF69B4;
+        }
+        
+        /* Add more content to enable scrolling */
+        .note-content {
+            min-height: 150vh;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .heart-particle {
+            position: absolute;
+            animation: float-up 6s linear infinite;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .note-glow {
+            animation: note-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes note-glow {
+            0%, 100% { 
+                box-shadow: 0 0 15px rgba(255, 20, 147, 0.4),
+                           0 0 30px rgba(255, 20, 147, 0.2);
+            }
+            50% { 
+                box-shadow: 0 0 25px rgba(255, 20, 147, 0.6),
+                           0 0 50px rgba(255, 20, 147, 0.4);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen note-bg flex items-start justify-center p-4 overflow-y-auto relative">
+    <!-- Floating hearts -->
+    <div id="heartContainer" class="fixed inset-0 pointer-events-none"></div>
+    
+    <!-- Sparkles -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="sparkle top-10 left-10 text-yellow-300 text-2xl">✨</div>
+        <div class="sparkle top-20 right-20 text-yellow-300 text-xl" style="animation-delay: 0.5s;">🌟</div>
+        <div class="sparkle bottom-20 left-20 text-yellow-300 text-3xl" style="animation-delay: 1s;">✨</div>
+        <div class="sparkle bottom-10 right-10 text-yellow-300 text-2xl" style="animation-delay: 1.5s;">🌟</div>
+        <div class="sparkle top-1/2 left-1/4 text-yellow-300 text-2xl" style="animation-delay: 2s;">✨</div>
+        <div class="sparkle top-1/3 right-1/3 text-yellow-300 text-xl" style="animation-delay: 2.5s;">🌟</div>
+    </div>
+    
+    <div class="note-content">
+    <div class="note-card rounded-3xl p-8 max-w-4xl w-full fade-in-up relative">
+        <div class="text-center">
+            <div class="mb-8">
+                <div class="flex justify-center gap-8 mb-6">
+                    <span class="text-8xl heartbeat float">💕</span>
+                    <span class="text-8xl heartbeat float" style="animation-delay: 0.3s;">💌</span>
+                    <span class="text-8xl heartbeat float" style="animation-delay: 0.6s;">💕</span>
+                </div>
+            </div>
+            
+            <h1 class="text-7xl font-bold text-pink-700 mb-6 glow-text">
+                A Note For You 💕
+            </h1>
+            
+            <div class="bg-gradient-to-r from-pink-100 via-red-100 to-rose-100 rounded-3xl p-8 mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                    <div class="flex justify-center gap-4 h-full">
+                        <span class="text-6xl heartbeat" style="animation-delay: 0s;">💕</span>
+                        <span class="text-6xl heartbeat" style="animation-delay: 0.5s;">❤️</span>
+                        <span class="text-6xl heartbeat" style="animation-delay: 1s;">💝</span>
+                        <span class="text-6xl heartbeat" style="animation-delay: 1.5s;">🌹</span>
+                        <span class="text-6xl heartbeat" style="animation-delay: 2s;">💕</span>
+                    </div>
+                </div>
+                
+                <div class="relative z-10">
+                    <p class="text-lg text-pink-700 mb-4 font-semibold">
+                        You are the most precious one in my life
+                    </p>
+                    <p class="text-lg text-pink-600 mb-4 font-semibold">
+                        I feel so lucky to have you forever
+                    </p>
+                    <p class="text-lg text-pink-600 mb-4 font-semibold">
+                        I can't imagine my life without you
+                    </p>
+                    <p class="text-lg text-pink-600 mb-4 font-semibold">
+                        Missing you so much waiting for the days when we are going to live together
+                    </p>
+                    <p class="text-lg text-pink-600 mb-4 font-semibold">
+                        I won't let you cry at any point of my life
+                    </p>
+                    <p class="text-lg text-pink-600 mb-4 font-semibold">
+                        If I done anything wrong, please forgive me with your lots of love
+                    </p>
+                    <p class="text-lg text-pink-600 mb-4 font-semibold">
+                        I know you love me more than I love you
+                    </p>
+                    <p class="text-lg text-pink-600 mb-4 font-semibold">
+                        Finally, I love you so much and I missing you 
+                    </p>
+                    <p class="text-2xl text-pink-500 font-bold mb-4">
+                        I love you so much! 💕
+                    </p>
+                    <p class="text-2xl text-pink-500 font-bold mb-4">
+                        Thanks for coming into my life
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex gap-4 justify-center">
+                <a href="index.html" class="bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Back to Beginning 💕
+                </a>
+            </div>
+            
+            <div class="mt-8 text-pink-600">
+                <p class="text-lg font-semibold">Forever Yours 💖</p>
+                <p class="text-lg opacity-90">With all my love for you, Ramya</p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        function createHeartMagic() {
+            const container = document.getElementById('heartContainer');
+            const symbols = ['💕', '❤️', '💝', '💌', '🌟', '✨', '💖', '🥰', '💑'];
+            
+            // Create burst of hearts and love symbols
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const element = document.createElement('div');
+                    element.className = 'heart-particle';
+                    element.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    element.style.left = Math.random() * window.innerWidth + 'px';
+                    element.style.top = Math.random() * window.innerHeight + 'px';
+                    element.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    
+                    container.appendChild(element);
+                    
+                    setTimeout(() => {
+                        element.remove();
+                    }, 6000);
+                }, i * 100);
+            }
+        }
+        
+        // Create floating hearts continuously
+        function createHeart() {
+            const container = document.getElementById('heartContainer');
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.textContent = '💕';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        
+        // Create hearts periodically
+        setInterval(createHeart, 600);
+        
+        // Initial heart magic burst
+        setTimeout(createHeartMagic, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hug Day - Warm Embraces</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        @keyframes embrace {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        
+        .hug-bg {
+            background: linear-gradient(135deg, #FF69B4 0%, #FFB6C1 25%, #FFC0CB 50%, #FF1493 75%, #FF69B4 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 10s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .embrace {
+            animation: embrace 2s ease-in-out infinite;
+        }
+        
+        .sparkle {
+            position: absolute;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                         0 0 40px rgba(255, 105, 180, 0.6),
+                         0 0 60px rgba(255, 105, 180, 0.4);
+        }
+        
+        .hug-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 3px solid #FF69B4;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+        }
+        
+        .hug-particle {
+            position: absolute;
+            animation: float-up 6s linear infinite;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .character-slide {
+            position: absolute;
+            animation: slide-in 2s ease-out forwards;
+            z-index: 20;
+        }
+        
+        @keyframes slide-in {
+            0% {
+                transform: translateX(-100px) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .character-slide-right {
+            position: absolute;
+            animation: slide-in-right 2s ease-out forwards;
+            z-index: 20;
+        }
+        
+        @keyframes slide-in-right {
+            0% {
+                transform: translateX(100px) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .heart-burst {
+            position: absolute;
+            animation: heart-burst 3s ease-out forwards;
+            z-index: 25;
+        }
+        
+        @keyframes heart-burst {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            25% {
+                transform: translate(-50%, -50%) scale(1.5) rotate(90deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(2) rotate(180deg);
+                opacity: 0.8;
+            }
+            75% {
+                transform: translate(-50%, -50%) scale(1.5) rotate(270deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .soft-zoom {
+            animation: soft-zoom 4s ease-in-out infinite;
+        }
+        
+        @keyframes soft-zoom {
+            0%, 100% {
+                transform: scale(1);
+                filter: blur(0px);
+            }
+            50% {
+                transform: scale(1.05);
+                filter: blur(1px);
+            }
+        }
+        
+        .background-blur {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 40%, rgba(255, 182, 193, 0.2) 100%);
+            pointer-events: none;
+            z-index: 5;
+            animation: blur-pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes blur-pulse {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+        
+        .hug-tighter {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 120px;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.5s ease-out;
+        }
+        
+        .hug-tighter.active {
+            transform: translate(-50%, -50%) scale(1.5) rotate(360deg);
+            opacity: 1;
+        }
+        
+        .love-signature {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotate(0deg);
+            font-size: 32px;
+            font-weight: bold;
+            color: #FF69B4;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+            animation: love-signature-appear 6s ease-out forwards;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        @keyframes love-signature-appear {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(0.5) rotate(90deg);
+                opacity: 0.5;
+            }
+            40% {
+                transform: translate(-50%, -50%) scale(1) rotate(180deg);
+                opacity: 1;
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(270deg);
+                opacity: 1;
+            }
+            80% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(360deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(450deg);
+                opacity: 0;
+            }
+        }
+        
+        .warm-glow {
+            animation: warm-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes warm-glow {
+            0%, 100% { 
+                box-shadow: 0 0 15px rgba(255, 105, 180, 0.4),
+                           0 0 30px rgba(255, 105, 180, 0.2);
+            }
+            50% { 
+                box-shadow: 0 0 25px rgba(255, 105, 180, 0.6),
+                           0 0 50px rgba(255, 105, 180, 0.4);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen hug-bg flex items-center justify-center p-4 overflow-hidden relative">
+    <!-- Love Signature -->
+    <div class="love-signature">Hari ❤️ Ramya</div>
+    
+    <!-- Floating hug symbols -->
+    <div id="hugContainer" class="fixed inset-0 pointer-events-none"></div>
+    
+    <!-- Sparkles -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="sparkle top-10 left-10 text-yellow-300 text-2xl">✨</div>
+        <div class="sparkle top-20 right-20 text-yellow-300 text-xl" style="animation-delay: 0.5s;">🌟</div>
+        <div class="sparkle bottom-20 left-20 text-yellow-300 text-3xl" style="animation-delay: 1s;">✨</div>
+        <div class="sparkle bottom-10 right-10 text-yellow-300 text-2xl" style="animation-delay: 1.5s;">🌟</div>
+        <div class="sparkle top-1/2 left-1/4 text-yellow-300 text-2xl" style="animation-delay: 2s;">✨</div>
+        <div class="sparkle top-1/3 right-1/3 text-yellow-300 text-xl" style="animation-delay: 2.5s;">🌟</div>
+    </div>
+    
+    <div class="hug-card rounded-3xl p-8 max-w-2xl w-full fade-in-up relative">
+        <div class="text-center">
+            <div class="mb-6">
+                <div class="flex justify-center gap-6 mb-4">
+                    <span class="text-7xl heartbeat embrace">🤗</span>
+                    <span class="text-7xl heartbeat embrace" style="animation-delay: 0.3s;">💕</span>
+                    <span class="text-7xl heartbeat embrace" style="animation-delay: 0.6s;">🤗</span>
+                </div>
+            </div>
+            
+            <h1 class="text-6xl font-bold text-pink-700 mb-4 glow-text">
+                Happy Hug Day! 🤗
+            </h1>
+            
+            <p class="text-2xl text-pink-600 mb-6 font-semibold">
+                Sending you a warm hug! 💕
+            </p>
+            
+            <div class="bg-gradient-to-r from-pink-100 to-rose-100 rounded-2xl p-6 mb-6">
+                <div class="text-3xl mb-4 warm-glow inline-block">
+                    🤗
+                </div>
+                <p class="text-lg text-pink-700 mb-4 typewriter-text">
+                    A hug is the best way to say "I care"
+                </p>
+                <p class="text-lg text-pink-600 mb-4 typewriter-text">
+                    I wish I could hug you right now and never let go
+                </p>
+                <p class="text-lg text-pink-600 mb-4 typewriter-text">
+                    My arms are waiting to give you the warmest hug ever
+                </p>
+                <p class="text-lg text-pink-600 mb-4 typewriter-text">
+                    Every hug from me is filled with all my love for you
+                </p>
+                <p class="text-xl text-pink-600 font-bold typewriter-text">
+                    Wrapped in love, sealed with a kiss 💕
+                </p>
+                <p class="text-lg text-pink-700 mb-4 typewriter-text">
+                    Im missing your hugs 🤗
+                </p>
+            </div>
+            
+            <div class="flex justify-center">
+                <button onclick="window.location.href='kissday.html'" class="bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Next Day 🌅
+                </button>
+            </div>
+            
+            <div class="mt-6 text-pink-600">
+                <p class="text-sm">Warm hugs and love 🤗</p>
+                <p class="text-xs opacity-75">Special Hug Day Celebration</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createHugMagic() {
+            console.log('Creating Hug Day animations...');
+            
+            const container = document.getElementById('hugContainer');
+            
+            // Create character slide-in from left
+            setTimeout(() => {
+                console.log('Creating left character...');
+                const characterLeft = document.createElement('div');
+                characterLeft.className = 'character-slide';
+                characterLeft.textContent = '🧑';
+                characterLeft.style.left = '20%';
+                characterLeft.style.top = '50%';
+                characterLeft.style.fontSize = '80px';
+                characterLeft.style.position = 'fixed';
+                characterLeft.style.transform = 'translate(-50%, -50%) scale(0)';
+                characterLeft.style.color = '#FF69B4';
+                characterLeft.style.textShadow = '0 0 20px rgba(255, 105, 180, 0.8)';
+                characterLeft.style.zIndex = '1000';
+                
+                document.body.appendChild(characterLeft);
+                
+                setTimeout(() => {
+                    characterLeft.remove();
+                }, 4000);
+            }, 500);
+            
+            // Create character slide-in from right
+            setTimeout(() => {
+                console.log('Creating right character...');
+                const characterRight = document.createElement('div');
+                characterRight.className = 'character-slide-right';
+                characterRight.textContent = '👩';
+                characterRight.style.left = '80%';
+                characterRight.style.top = '50%';
+                characterRight.style.fontSize = '80px';
+                characterRight.style.position = 'fixed';
+                characterRight.style.transform = 'translate(-50%, -50%) scale(0)';
+                characterRight.style.color = '#FF1493';
+                characterRight.style.textShadow = '0 0 20px rgba(255, 20, 147, 0.8)';
+                characterRight.style.zIndex = '1000';
+                
+                document.body.appendChild(characterRight);
+                
+                setTimeout(() => {
+                    characterRight.remove();
+                }, 4000);
+            }, 700);
+            
+            // Create heart burst when characters meet
+            setTimeout(() => {
+                console.log('Creating heart burst...');
+                const heart = document.createElement('div');
+                heart.className = 'heart-burst';
+                heart.textContent = '💖';
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.fontSize = '100px';
+                heart.style.position = 'fixed';
+                heart.style.transform = 'translate(-50%, -50%) scale(0)';
+                heart.style.color = '#FF1493';
+                heart.style.textShadow = '0 0 30px rgba(255, 20, 147, 0.8)';
+                heart.style.zIndex = '1000';
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }, 1500);
+            
+            // Add soft zoom effect to main card
+            setTimeout(() => {
+                console.log('Adding soft zoom...');
+                const card = document.querySelector('.hug-card');
+                if (card) {
+                    card.classList.add('soft-zoom');
+                }
+            }, 2000);
+            
+            // Add background blur
+            setTimeout(() => {
+                console.log('Adding background blur...');
+                const blur = document.createElement('div');
+                blur.className = 'background-blur';
+                document.body.appendChild(blur);
+            }, 1000);
+            
+            // Create floating hugs continuously
+            function createFloatingHug() {
+                const container = document.getElementById('hugContainer');
+                const hug = document.createElement('div');
+                hug.className = 'hug-particle';
+                hug.textContent = '🤗';
+                hug.style.left = Math.random() * window.innerWidth + 'px';
+                hug.style.fontSize = (Math.random() * 20 + 25) + 'px';
+                hug.style.cursor = 'pointer';
+                
+                // Add click event for hug tighter animation
+                hug.addEventListener('click', function() {
+                    console.log('Hug clicked - showing tighter hug...');
+                    showHugTighter();
+                });
+                
+                container.appendChild(hug);
+                
+                setTimeout(() => {
+                    hug.remove();
+                }, 6000);
+            }
+            
+            // Start animations
+            setInterval(createFloatingHug, 1500);
+        }
+        
+        // Show hug tighter animation on click
+        function showHugTighter() {
+            console.log('Showing hug tighter animation...');
+            let hugAnimation = document.querySelector('.hug-tighter');
+            if (!hugAnimation) {
+                hugAnimation = document.createElement('div');
+                hugAnimation.className = 'hug-tighter';
+                hugAnimation.textContent = '🤗';
+                document.body.appendChild(hugAnimation);
+            }
+            
+            hugAnimation.classList.add('active');
+            
+            setTimeout(() => {
+                hugAnimation.classList.remove('active');
+            }, 2000);
+        }
+        
+        // Add typewriter effect to text
+        function addTypewriterEffect() {
+            console.log('Adding typewriter effect...');
+            const messages = document.querySelectorAll('.typewriter-text');
+            messages.forEach((message, index) => {
+                setTimeout(() => {
+                    message.classList.add('typewriter-text');
+                }, index * 800);
+            });
+        }
+        
+        // Initial hug magic burst
+        setTimeout(createHugMagic, 1000);
+        setTimeout(addTypewriterEffect, 1500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teddy Day - Cuddly Celebration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .teddy-bg {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 25%, #DEB887 50%, #F4A460 75%, #8B4513 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 12s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .bounce {
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        .sparkle {
+            position: absolute;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                         0 0 40px rgba(139, 69, 19, 0.6),
+                         0 0 60px rgba(139, 69, 19, 0.4);
+        }
+        
+        .teddy-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 3px solid #8B4513;
+            box-shadow: 0 20px 40px rgba(139, 69, 19, 0.3);
+        }
+        
+        .teddy-particle {
+            position: absolute;
+            animation: float-down 6s linear infinite;
+        }
+        
+        @keyframes float-down {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .teddy-bounce {
+            position: absolute;
+            animation: teddy-bounce 3s ease-out forwards;
+            z-index: 20;
+        }
+        
+        @keyframes teddy-bounce {
+            0% {
+                transform: translateY(-100px) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            25% {
+                transform: translateY(0) scale(0.8) rotate(90deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-30px) scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+            75% {
+                transform: translateY(0) scale(1) rotate(270deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) scale(1) rotate(360deg);
+                opacity: 1;
+            }
+        }
+        
+        .floating-balloon {
+            position: absolute;
+            animation: balloon-float 6s ease-in-out infinite;
+            z-index: 15;
+        }
+        
+        @keyframes balloon-float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-40px) translateX(-10px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-20px) translateX(5px) rotate(3deg);
+            }
+        }
+        
+        .teddy-wiggle {
+            animation: wiggle 2s ease-in-out infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(3deg);
+            }
+            75% {
+                transform: rotate(-3deg);
+            }
+        }
+        
+        .bubble-heart {
+            position: absolute;
+            animation: bubble-float 4s ease-in-out infinite;
+            z-index: 10;
+        }
+        
+        @keyframes bubble-float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-30px) scale(1.2);
+                opacity: 1;
+            }
+        }
+        
+        .soft-blur {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 30%, rgba(255, 215, 0, 0.1) 100%);
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .hug-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 100px;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.5s ease-out;
+        }
+        
+        .love-signature {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotate(0deg);
+            font-size: 32px;
+            font-weight: bold;
+            color: #8B4513;
+            text-shadow: 0 0 30px rgba(139, 69, 19, 0.8);
+            animation: love-signature-appear 6s ease-out forwards;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        @keyframes love-signature-appear {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(0.5) rotate(90deg);
+                opacity: 0.5;
+            }
+            40% {
+                transform: translate(-50%, -50%) scale(1) rotate(180deg);
+                opacity: 1;
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(270deg);
+                opacity: 1;
+            }
+            80% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(360deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(450deg);
+                opacity: 0;
+            }
+        }
+        
+        .teddy-explosion {
+            position: absolute;
+            animation: teddy-explosion 3s ease-out forwards;
+            z-index: 25;
+        }
+        
+        @keyframes teddy-explosion {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(2) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .teddy-rain {
+            position: absolute;
+            animation: teddy-rain 4s linear infinite;
+            z-index: 15;
+        }
+        
+        @keyframes teddy-rain {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(20vh) rotate(90deg);
+            }
+            40% {
+                transform: translateY(40vh) rotate(180deg);
+                opacity: 0.8;
+            }
+            60% {
+                transform: translateY(60vh) rotate(270deg);
+                opacity: 0.6;
+            }
+            80% {
+                transform: translateY(80vh) rotate(360deg);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(100vh) rotate(540deg);
+                opacity: 0;
+            }
+        }
+        
+        .teddy-spiral {
+            position: absolute;
+            animation: teddy-spiral 5s ease-out forwards;
+            z-index: 20;
+        }
+        
+        @keyframes teddy-spiral {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            25% {
+                transform: translate(-50%, -50%) scale(1) rotate(360deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.5) rotate(720deg);
+                opacity: 0.8;
+            }
+            75% {
+                transform: translate(-50%, -50%) scale(1) rotate(1080deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0) rotate(1440deg);
+                opacity: 0;
+            }
+        }
+        
+        .cuddle-glow {
+            animation: cuddle-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes cuddle-glow {
+            0%, 100% { 
+                box-shadow: 0 0 15px rgba(255, 182, 193, 0.4),
+                           0 0 30px rgba(255, 182, 193, 0.2);
+            }
+            50% { 
+                box-shadow: 0 0 25px rgba(255, 182, 193, 0.6),
+                           0 0 50px rgba(255, 182, 193, 0.4);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen teddy-bg flex items-center justify-center p-4 overflow-hidden relative">
+    <!-- Love Signature -->
+    <div class="love-signature">Hari ❤️ Ramya</div>
+    
+    <!-- Floating teddy bears -->
+    <div id="teddyContainer" class="fixed inset-0 pointer-events-none"></div>
+    
+    <!-- Sparkles -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="sparkle top-10 left-10 text-yellow-300 text-2xl">✨</div>
+        <div class="sparkle top-20 right-20 text-yellow-300 text-xl" style="animation-delay: 0.5s;">🌟</div>
+        <div class="sparkle bottom-20 left-20 text-yellow-300 text-3xl" style="animation-delay: 1s;">✨</div>
+        <div class="sparkle bottom-10 right-10 text-yellow-300 text-2xl" style="animation-delay: 1.5s;">🌟</div>
+        <div class="sparkle top-1/2 left-1/4 text-yellow-300 text-2xl" style="animation-delay: 2s;">✨</div>
+        <div class="sparkle top-1/3 right-1/3 text-yellow-300 text-xl" style="animation-delay: 2.5s;">🌟</div>
+    </div>
+    
+   
+        <div class="teddy-card rounded-3xl p-8 max-w-2xl w-full fade-in-up relative">
+            <div class="text-center">
+                <div class="mb-6">
+                    <div class="flex justify-center gap-6 mb-4">
+                        <span class="text-7xl heartbeat bounce">🧸</span>
+                        <span class="text-7xl heartbeat bounce" style="animation-delay: 0.3s;">💕</span>
+                        <span class="text-7xl heartbeat bounce" style="animation-delay: 0.6s;">🧸</span>
+                    </div>
+                </div>
+                
+                <h1 class="text-6xl font-bold text-amber-700 mb-4 glow-text">
+                    Happy Teddy Day! 🧸
+                </h1>
+                
+                <p class="text-2xl text-amber-600 mb-6 font-semibold">
+                    I wanna be your teddy bear! 🥰
+                </p>
+                
+                <div class="bg-gradient-to-r from-amber-100 to-yellow-100 rounded-2xl p-6 mb-6">
+                    <div class="text-3xl mb-4 cuddle-glow inline-block">
+                        🧸
+                    </div>
+                    <p class="text-lg text-amber-700 mb-4 typewriter-text">
+                        Soft, cuddly, and always there for hugs!
+                    </p>
+                    <p class="text-lg text-amber-600 mb-4 typewriter-text">
+                        I want to be the teddy bear you hold when you're scared
+                    </p>
+                    <p class="text-lg text-amber-600 mb-4 typewriter-text">
+                        Let me be your comfort when you need someone to hold
+                    </p>
+                    <p class="text-lg text-amber-600 mb-4 typewriter-text">
+                        I'll be your soft place to land after a long day
+                    </p>
+                    <p class="text-xl text-amber-600 font-bold typewriter-text">
+                        Let me be your Teddy 🤗
+                    </p>
+                    <p class="text-xl text-pink-600 font-bold typewriter-text">
+                        Lots of Love from your teddy 💕
+                    </p>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button onclick="window.location.href='promiseday.html'" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        Next Day 🌅
+                    </button>
+                </div>
+                
+                <div class="mt-6 text-amber-600">
+                    <p class="text-sm">Cuddles and hugs forever 🧸</p>
+                    <p class="text-xs opacity-75">Special Teddy Day Celebration</p>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function createTeddyMagic() {
+            console.log('Creating Teddy Day animations...');
+            
+            const container = document.getElementById('teddyContainer');
+            
+            // Create massive teddy explosion
+            function createTeddyExplosion() {
+                console.log('Creating teddy explosion...');
+                const container = document.getElementById('teddyContainer');
+                for (let e = 0; e < 15; e++) {
+                    setTimeout(() => {
+                        const explosion = document.createElement('div');
+                        explosion.className = 'teddy-explosion';
+                        explosion.textContent = '🧸';
+                        explosion.style.left = '50%';
+                        explosion.style.top = '50%';
+                        explosion.style.fontSize = (Math.random() * 40 + 60) + 'px';
+                        explosion.style.color = '#8B4513';
+                        explosion.style.textShadow = '0 0 20px rgba(139, 69, 19, 0.6)';
+                        
+                        container.appendChild(explosion);
+                        
+                        setTimeout(() => {
+                            explosion.remove();
+                        }, 3000);
+                    }, e * 200);
+                }
+            }
+            
+            // Create teddy splash animation (same as chocolate splash)
+            function createTeddySplash() {
+                console.log('Creating teddy splash...');
+                const container = document.getElementById('teddyContainer');
+                const splash = document.createElement('div');
+                splash.textContent = '🧸';
+                splash.style.position = 'fixed';
+                splash.style.left = '50%';
+                splash.style.top = '50%';
+                splash.style.transform = 'translate(-50%, -50%) scale(0) rotate(0deg)';
+                splash.style.fontSize = '150px';
+                splash.style.zIndex = '1000';
+                splash.style.transition = 'all 3s ease-out';
+                splash.style.color = '#8B4513';
+                splash.style.textShadow = '0 0 40px rgba(139, 69, 19, 0.8)';
+                
+                document.body.appendChild(splash);
+                
+                setTimeout(() => {
+                    splash.style.transform = 'translate(-50%, -50%) scale(3) rotate(720deg)';
+                    splash.style.opacity = '0';
+                }, 100);
+                
+                setTimeout(() => {
+                    splash.remove();
+                }, 3000);
+            }
+            
+            // Create teddy bounce animation
+            setTimeout(() => {
+                console.log('Creating teddy bounce animation...');
+                const teddy = document.createElement('div');
+                teddy.className = 'teddy-bounce';
+                teddy.textContent = '🧸';
+                teddy.style.left = '50%';
+                teddy.style.top = '50%';
+                teddy.style.transform = 'translate(-50%, -50%) scale(0)';
+                teddy.style.fontSize = '100px';
+                teddy.style.cursor = 'pointer';
+                teddy.style.color = '#8B4513';
+                teddy.style.textShadow = '0 0 30px rgba(139, 69, 19, 0.8)';
+                
+                container.appendChild(teddy);
+                
+                // Add click event for hug animation
+                teddy.addEventListener('click', function() {
+                    console.log('Teddy clicked - showing hug animation...');
+                    showHugAnimation();
+                });
+                
+                setTimeout(() => {
+                    console.log('Adding wiggle motion to teddy...');
+                    teddy.classList.add('teddy-wiggle');
+                }, 3000);
+            }, 500);
+            
+            // Create floating balloons
+            function createBalloon() {
+                const container = document.getElementById('teddyContainer');
+                const balloon = document.createElement('div');
+                balloon.className = 'floating-balloon';
+                balloon.textContent = '🎈';
+                balloon.style.left = Math.random() * window.innerWidth + 'px';
+                balloon.style.top = Math.random() * window.innerHeight + 'px';
+                balloon.style.fontSize = (Math.random() * 20 + 25) + 'px';
+                
+                container.appendChild(balloon);
+                
+                setTimeout(() => {
+                    balloon.remove();
+                }, 6000);
+            }
+            
+            // Create floating bubble hearts
+            function createBubbleHeart() {
+                const container = document.getElementById('teddyContainer');
+                const heart = document.createElement('div');
+                heart.className = 'bubble-heart';
+                heart.textContent = '💕';
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.top = Math.random() * window.innerHeight + 'px';
+                heart.style.fontSize = (Math.random() * 15 + 20) + 'px';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }
+            
+            // Add soft blur background
+            function addSoftBlur() {
+                console.log('Adding soft blur background...');
+                const blur = document.createElement('div');
+                blur.className = 'soft-blur';
+                document.body.appendChild(blur);
+            }
+            
+            // Show hug animation on click
+            function showHugAnimation() {
+                console.log('Showing hug animation...');
+                let hugAnimation = document.querySelector('.hug-animation');
+                if (!hugAnimation) {
+                    hugAnimation = document.createElement('div');
+                    hugAnimation.className = 'hug-animation';
+                    hugAnimation.textContent = '🤗';
+                    document.body.appendChild(hugAnimation);
+                }
+                
+                hugAnimation.classList.add('active');
+                
+                setTimeout(() => {
+                    hugAnimation.classList.remove('active');
+                }, 2000);
+            }
+            
+            // Start animations
+            addSoftBlur();
+            createTeddyExplosion();
+            createTeddySplash();
+            setInterval(createBalloon, 1500);
+            setInterval(createBubbleHeart, 1000);
+        }
+            
+        // Add typewriter effect to text
+        function addTypewriterEffect() {
+            const messages = document.querySelectorAll('.typewriter-text');
+            messages.forEach((message, index) => {
+                setTimeout(() => {
+                    message.classList.add('typewriter-text');
+                }, index * 800);
+            });
+        }
+            
+            // Create floating teddy bears continuously
+            function createTeddy() {
+                const container = document.getElementById('teddyContainer');
+                const teddy = document.createElement('div');
+                teddy.className = 'teddy-particle';
+                teddy.textContent = '🧸';
+                teddy.style.left = Math.random() * window.innerWidth + 'px';
+                teddy.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                
+                container.appendChild(teddy);
+                
+                setTimeout(() => {
+                    teddy.remove();
+                }, 6000);
+            }
+            
+            // Create teddy bears periodically
+            setInterval(createTeddy, 800);
+            
+            // Initial teddy magic burst
+            setTimeout(createTeddyMagic, 1000);
+            setTimeout(addTypewriterEffect, 1500);
+        </script>
+    </body>
+</html>

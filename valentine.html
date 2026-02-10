@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        .valentine-bg {
+            background: linear-gradient(135deg, #ff1744 0%, #ff6b6b 25%, #ffc0cb 50%, #ff6b6b 75%, #ff1744 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 8s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .sparkle {
+            position: absolute;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .rose-petal {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff1744, #ff6b6b);
+            border-radius: 0 50% 50% 50%;
+            animation: petal-fall 8s linear infinite;
+        }
+        
+        @keyframes petal-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(20vh) rotate(90deg);
+            }
+            40% {
+                transform: translateY(40vh) rotate(180deg);
+                opacity: 0.8;
+            }
+            60% {
+                transform: translateY(60vh) rotate(270deg);
+                opacity: 0.6;
+            }
+            80% {
+                transform: translateY(80vh) rotate(360deg);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(100vh) rotate(540deg);
+                opacity: 0;
+            }
+        }
+        
+        .petal-particle {
+            position: absolute;
+            animation: petal-fall 8s linear infinite;
+            color: rgba(255, 105, 180, 0.9);
+            text-shadow: 0 0 8px rgba(255, 20, 147, 0.4);
+        }
+        
+        .valentine-sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), rgba(255, 105, 180, 0.4));
+            border-radius: 50%;
+            animation: sparkle-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle-pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: scale(1.5);
+                opacity: 1;
+            }
+        }
+        
+        .love-signature {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotate(0deg);
+            font-size: 32px;
+            font-weight: bold;
+            color: #FF1493;
+            text-shadow: 0 0 30px rgba(255, 20, 147, 0.8);
+            animation: love-signature-appear 6s ease-out forwards;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        @keyframes love-signature-appear {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(0.5) rotate(90deg);
+                opacity: 0.5;
+            }
+            40% {
+                transform: translate(-50%, -50%) scale(1) rotate(180deg);
+                opacity: 1;
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(270deg);
+                opacity: 1;
+            }
+            80% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(360deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(450deg);
+                opacity: 0;
+            }
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                         0 0 40px rgba(255, 23, 68, 0.6),
+                         0 0 60px rgba(255, 23, 68, 0.4);
+        }
+        
+        .love-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 3px solid #ff1744;
+            box-shadow: 0 20px 40px rgba(255, 23, 68, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen valentine-bg flex items-center justify-center p-4 overflow-hidden relative">
+    <!-- Love Signature -->
+    <div class="love-signature">Hari ❤️ Ramya</div>
+    
+    <!-- Falling rose petals -->
+    <div id="petalContainer" class="fixed inset-0 pointer-events-none"></div>
+    
+    <!-- Sparkles -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="sparkle top-10 left-10 text-yellow-300 text-2xl">✨</div>
+        <div class="sparkle top-20 right-20 text-yellow-300 text-xl" style="animation-delay: 0.5s;">⭐</div>
+        <div class="sparkle bottom-20 left-20 text-yellow-300 text-3xl" style="animation-delay: 1s;">✨</div>
+        <div class="sparkle bottom-10 right-10 text-yellow-300 text-2xl" style="animation-delay: 1.5s;">⭐</div>
+    </div>
+    
+    <div class="love-card rounded-3xl p-8 max-w-2xl w-full fade-in-up relative">
+        <div class="text-center">
+            <div class="mb-6 float">
+                <div class="flex justify-center gap-4 mb-4">
+                    <span class="text-6xl heartbeat">💕</span>
+                    <span class="text-6xl heartbeat" style="animation-delay: 0.2s;">❤️</span>
+                    <span class="text-6xl heartbeat" style="animation-delay: 0.4s;">💕</span>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl font-bold text-red-600 mb-4 glow-text">
+                Happy Valentine's Day! 💝
+            </h1>
+            
+            <div class="bg-gradient-to-r from-pink-100 to-red-100 rounded-2xl p-6 mb-6">
+                <h2 class="text-3xl font-bold text-red-700 mb-3">
+                    This is our Second Valentine's Day! 🌹
+                </h2>
+                
+                <p class="text-lg text-red-600 mb-4">
+                    Every moment with you is special
+                </p>
+                
+                <div class="text-2xl text-red-500 font-semibold">
+                    Together we make: <span class="text-3xl">you × me = ∞ 💕</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-pink-50 rounded-xl p-4">
+                    <div class="text-3xl mb-2">🌹</div>
+                    <p class="text-red-600 font-semibold">Roses are red</p>
+                </div>
+                <div class="bg-red-50 rounded-xl p-4">
+                    <div class="text-3xl mb-2">💝</div>
+                    <p class="text-red-600 font-semibold">Violets are blue</p>
+                </div>
+                <div class="bg-pink-50 rounded-xl p-4">
+                    <div class="text-3xl mb-2">💕</div>
+                    <p class="text-red-600 font-semibold">Sugar is sweet</p>
+                </div>
+                <div class="bg-red-50 rounded-xl p-4">
+                    <div class="text-3xl mb-2">🥰</div>
+                    <p class="text-red-600 font-semibold">And so are you!</p>
+                </div>
+            </div>
+            
+            <div class="flex gap-4 justify-center">
+                <button onclick="window.location.href='roseday.html'" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    More Magic ✨
+                    <div class="absolute -top-3 -right-2 bg-yellow-400 text-xs px-2 py-1 rounded-full animate-pulse">
+                    Please click me!
+                </div>
+                </button>
+                
+            </div>
+            
+            <div class="mt-6 text-red-500">
+                <p class="text-sm">Made with all my love 💖</p>
+                <p class="text-xs opacity-75">Second Valentine's Day - Special Edition</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createMoreLove() {
+            const container = document.getElementById('petalContainer');
+            const symbols = ['🌹', '💕', '❤️', '💝', '🥰', '💖', '✨', '🌸'];
+            
+            // Create burst of petals and flowers from center
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const element = document.createElement('div');
+                    element.className = 'petal-particle';
+                    element.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    element.style.left = '50%';
+                    element.style.top = '50%';
+                    element.style.transform = 'translate(-50%, -50%) scale(0)';
+                    element.style.fontSize = (Math.random() * 20 + 25) + 'px';
+                    
+                    container.appendChild(element);
+                    
+                    // Animate from center outward
+                    setTimeout(() => {
+                        element.style.transform = 'translate(-50%, -50%) scale(1.5) rotate(180deg)';
+                    }, 100);
+                    
+                    setTimeout(() => {
+                        element.style.transform = 'translate(-50%, -50%) scale(0.8) rotate(360deg)';
+                    }, 1100);
+                    
+                    setTimeout(() => {
+                        element.style.transform = 'translate(-50%, -50%) scale(0.3) rotate(540deg)';
+                    }, 2200);
+                    
+                    setTimeout(() => {
+                        element.remove();
+                    }, 3000);
+                }, i * 80);
+            }
+            
+            // Create floating sparkles
+            function createSparkles() {
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const sparkle = document.createElement('div');
+                        sparkle.className = 'valentine-sparkle';
+                        sparkle.style.left = Math.random() * window.innerWidth + 'px';
+                        sparkle.style.top = Math.random() * window.innerHeight + 'px';
+                        
+                        container.appendChild(sparkle);
+                        
+                        setTimeout(() => {
+                            sparkle.remove();
+                        }, 3000);
+                    }, i * 200);
+                }
+            }
+            
+            // Create petals continuously
+            function createPetal() {
+                const container = document.getElementById('petalContainer');
+                const petal = document.createElement('div');
+                petal.className = 'petal-particle';
+                petal.textContent = '🌹';
+                petal.style.left = Math.random() * window.innerWidth + 'px';
+                petal.style.top = '-30px';
+                petal.style.fontSize = (Math.random() * 10 + 20) + 'px';
+                
+                container.appendChild(petal);
+                
+                setTimeout(() => {
+                    petal.remove();
+                }, 6000);
+            }
+            
+            // Start animations
+            setTimeout(createMoreLove, 800);
+            setInterval(createPetal, 1500);
+            setInterval(createSparkles, 4000);
+        }    
+        // Initial magic burst
+        setTimeout(createMoreLove, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.8),
+                       0 0 60px rgba(59, 130, 246, 0.6),
+                       0 0 90px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px) scale(1.05);
+        }
+        
+        .no-btn-glow:hover {
+            box-shadow: 0 0 25px rgba(156, 163, 175, 0.8),
+                       0 0 50px rgba(156, 163, 175, 0.6),
+                       0 0 75px rgba(156, 163, 175, 0.4);
+            transform: translateY(-2px) scale(1.05);
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart-float {
+            position: absolute;
+            font-size: 20px;
+            animation: float-up 4s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(50vh) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .escape-button {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .escape-button.escaping {
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg flex items-center justify-center p-4">
+    <div class="bg-transparent rounded-2xl shadow-2xl p-8 max-w-md w-full fade-in">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Do you love me?</h1>
+        
+        <div class="flex gap-4">
+            <button id="mainButton" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 btn-glow focus:outline-none focus:ring-4 focus:ring-red-300 relative overflow-hidden group">
+                <span class="relative z-10 flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                    </svg>
+                    Yes
+                </span>
+                <div class="absolute inset-0 bg-gradient-to-r from-pink-500 to-red-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
+            
+            <button id="secondaryButton" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gray-300 flex items-center justify-center gap-2 escape-button">
+                <span class="text-xl">😢</span>
+                No
+            </button>
+        </div>
+        
+        <div id="message" class="mt-6 p-4 bg-gray-100 rounded-lg hidden">
+            <p class="text-gray-700 text-center"></p>
+        </div>
+    </div>
+
+    <script>
+        const mainButton = document.getElementById('mainButton');
+        const secondaryButton = document.getElementById('secondaryButton');
+        const messageDiv = document.getElementById('message');
+        const messageText = messageDiv.querySelector('p');
+        
+        let clickCount = 0;
+        
+        mainButton.addEventListener('click', function() {
+            // Navigate to love page
+            window.location.href = 'love.html';
+        });
+        
+        secondaryButton.addEventListener('click', function() {
+            messageDiv.classList.remove('hidden');
+            messageText.textContent = 'Secondary button activated! ✨';
+            messageDiv.classList.add('bg-purple-100');
+            
+            setTimeout(() => {
+                messageDiv.classList.remove('bg-purple-100');
+                messageDiv.classList.add('bg-gray-100');
+            }, 2000);
+        });
+        
+        // Make the No button escape when hovered or clicked
+        secondaryButton.addEventListener('mouseenter', escapeButton);
+        secondaryButton.addEventListener('click', escapeButton);
+        
+        function escapeButton() {
+            const button = secondaryButton;
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const buttonRect = button.getBoundingClientRect();
+            
+            // Generate random position anywhere on screen
+            const maxX = viewportWidth - buttonRect.width - 20; // 20px padding from edges
+            const maxY = viewportHeight - buttonRect.height - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Apply the escape animation
+            button.classList.add('escaping');
+            button.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            // Create floating hearts
+            createFloatingHeart();
+            
+            // Show a playful message
+            messageDiv.classList.remove('hidden');
+            messageText.textContent = "You can't Say No! 😜";
+            
+            // Reset after animation
+            setTimeout(() => {
+                button.classList.remove('escaping');
+                button.style.transform = 'translate(0, 0)';
+            }, 2000);
+        }
+        
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.textContent = '💕';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = '-50px';
+            
+            document.body.appendChild(heart);
+            
+            // Animate and remove
+            setTimeout(() => {
+                heart.style.animation = 'float-up 3s ease-out forwards';
+            }, 100);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

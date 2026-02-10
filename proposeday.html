@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propose Day - Special Moment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        @keyframes ring-glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.6),
+                           0 0 40px rgba(255, 215, 0, 0.4);
+            }
+            50% { 
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.8),
+                           0 0 60px rgba(255, 215, 0, 0.6);
+            }
+        }
+        
+        .propose-bg {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 25%, #ff69b4 50%, #ff1493 75%, #ff6b6b 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 12s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .sparkle {
+            position: absolute;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .ring-glow {
+            animation: ring-glow 2s ease-in-out infinite;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                         0 0 40px rgba(255, 105, 180, 0.6),
+                         0 0 60px rgba(255, 105, 180, 0.4);
+        }
+        
+        .propose-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 3px solid #ff1493;
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.3);
+        }
+        
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 20, 147, 0.8);
+            animation: float-up 4s ease-out forwards;
+        }
+        
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(0.5);
+            }
+        }
+        
+        .ring-box {
+            position: absolute;
+            font-size: 80px;
+            animation: ring-box-open 4s ease-out forwards;
+            z-index: 20;
+        }
+        
+        @keyframes ring-box-open {
+            0% {
+                transform: scale(0) rotate(0deg) translate(-50%, -50%);
+                opacity: 0;
+            }
+            25% {
+                transform: scale(0.5) rotate(90deg) translate(-50%, -50%);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1) rotate(180deg) translate(-50%, -50%);
+                opacity: 1;
+            }
+            75% {
+                transform: scale(1.2) rotate(270deg) translate(-50%, -50%);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5) rotate(360deg) translate(-50%, -50%);
+                opacity: 0;
+            }
+        }
+        
+        .heartbeat-pulse {
+            position: absolute;
+            font-size: 60px;
+            animation: heartbeat-pulse 2s ease-in-out infinite;
+            z-index: 10;
+        }
+        
+        @keyframes heartbeat-pulse {
+            0%, 100% {
+                transform: scale(1) translate(-50%, -50%);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.3) translate(-50%, -50%);
+                opacity: 1;
+            }
+        }
+        
+        .typewriter-text {
+            overflow: hidden;
+            border-right: 3px solid #ff1493;
+            white-space: nowrap;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #ff1493; }
+        }
+        
+        .love-signature {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotate(0deg);
+            font-size: 32px;
+            font-weight: bold;
+            color: #FF1493;
+            text-shadow: 0 0 30px rgba(255, 20, 147, 0.8);
+            animation: love-signature-appear 6s ease-out forwards;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        @keyframes love-signature-appear {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(0.5) rotate(90deg);
+                opacity: 0.5;
+            }
+            40% {
+                transform: translate(-50%, -50%) scale(1) rotate(180deg);
+                opacity: 1;
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(270deg);
+                opacity: 1;
+            }
+            80% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(360deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(450deg);
+                opacity: 0;
+            }
+        }
+        
+        .promise-burst {
+            position: absolute;
+            font-size: 40px;
+            animation: promise-burst 3s ease-out forwards;
+        }
+        
+        @keyframes promise-burst {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1) rotate(360deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .ring-glow {
+            animation: ring-glow 2s ease-in-out infinite;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                         0 0 40px rgba(255, 105, 180, 0.6),
+                         0 0 60px rgba(255, 105, 180, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen propose-bg flex items-center justify-center p-4 overflow-hidden relative">
+    <!-- Love Signature -->
+    <div class="love-signature">Hari ❤️ Ramya</div>
+    
+    <!-- Floating hearts -->
+    <div id="heartContainer" class="fixed inset-0 pointer-events-none"></div>
+    
+    <!-- Sparkles -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="sparkle top-10 left-10 text-yellow-300 text-2xl">✨</div>
+        <div class="sparkle top-20 right-20 text-yellow-300 text-xl" style="animation-delay: 0.5s;">💫</div>
+        <div class="sparkle bottom-20 left-20 text-yellow-300 text-3xl" style="animation-delay: 1s;">✨</div>
+        <div class="sparkle bottom-10 right-10 text-yellow-300 text-2xl" style="animation-delay: 1.5s;">💫</div>
+        <div class="sparkle top-1/2 left-1/4 text-yellow-300 text-2xl" style="animation-delay: 2s;">✨</div>
+        <div class="sparkle top-1/3 right-1/3 text-yellow-300 text-xl" style="animation-delay: 2.5s;">💫</div>
+    </div>
+    
+    <div class="propose-card rounded-3xl p-8 max-w-2xl w-full fade-in-up relative">
+        <div class="text-center">
+            <div class="mb-6">
+                <div class="flex justify-center gap-6 mb-4">
+                    <span class="text-7xl heartbeat float">💍</span>
+                    <span class="text-7xl heartbeat float" style="animation-delay: 0.3s;">💕</span>
+                    <span class="text-7xl heartbeat float" style="animation-delay: 0.6s;">💍</span>
+                </div>
+            </div>
+            
+            <h1 class="text-6xl font-bold text-pink-600 mb-4 glow-text">
+                Happy Propose Day! 💍
+            </h1>
+            
+            <p class="text-2xl text-pink-600 mb-6 font-semibold proposal-question">
+                Will you be mine forever? 💕
+            </p>
+            
+            <div class="bg-gradient-to-r from-pink-100 to-purple-100 rounded-2xl p-6 mb-6">
+                <div class="text-3xl mb-4 ring-glow inline-block">
+                    💍
+                </div>
+                <p class="text-lg text-pink-600 mb-4">
+                    Every moment with you feels like a dream come true
+                </p>
+                <p class="text-lg text-pink-600 mb-4">
+                    Your smile lights up my world like no other star can
+                </p>
+                <p class="text-lg text-pink-600 mb-4">
+                    In your eyes, I found my home and my forever
+                </p>
+                <p class="text-lg text-pink-600 mb-4">
+                    You make my heart skip a beat with every little thing you do
+                </p>
+                <p class="text-xl text-pink-500 font-bold">
+                    Today, tomorrow, always... ❤️
+                </p>
+            </div>
+            
+            <div class="flex justify-center gap-4">
+                <button onclick="createConfettiBurst()" class="bg-pink-500 hover:bg-pink-600 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Yes ❤️
+                </button>
+                <button onclick="window.location.href='chocolateday.html'" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Next Day 🌅
+                </button>
+            </div>
+            
+            <div class="mt-6 text-pink-500">
+                <p class="text-sm">A promise of forever 💖</p>
+                <p class="text-xs opacity-75">Special Propose Day Celebration</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createProposalMagic() {
+            console.log('Creating Proposal Day animations...');
+            
+            const container = document.getElementById('heartContainer');
+            
+            // Create ring box opening animation
+            setTimeout(() => {
+                console.log('Creating ring box opening...');
+                const ringBox = document.createElement('div');
+                ringBox.textContent = '💍';
+                ringBox.style.position = 'fixed';
+                ringBox.style.left = '50%';
+                ringBox.style.top = '50%';
+                ringBox.style.transform = 'translate(-50%, -50%) scale(0) rotate(0deg)';
+                ringBox.style.fontSize = '100px';
+                ringBox.style.zIndex = '1000';
+                ringBox.style.transition = 'all 3s ease-out';
+                ringBox.style.color = '#ff1493';
+                ringBox.style.textShadow = '0 0 40px rgba(255, 20, 147, 0.8)';
+                
+                document.body.appendChild(ringBox);
+                
+                setTimeout(() => {
+                    ringBox.style.transform = 'translate(-50%, -50%) scale(3) rotate(720deg)';
+                    ringBox.style.opacity = '0';
+                }, 100);
+                
+                setTimeout(() => {
+                    ringBox.remove();
+                }, 3000);
+            }, 500);
+            
+            // Create heartbeat pulse background
+            setTimeout(() => {
+                console.log('Creating heartbeat pulse...');
+                const heartbeat = document.createElement('div');
+                heartbeat.textContent = '❤️';
+                heartbeat.style.position = 'fixed';
+                heartbeat.style.left = '50%';
+                heartbeat.style.top = '50%';
+                heartbeat.style.transform = 'translate(-50%, -50%) scale(1)';
+                heartbeat.style.fontSize = '60px';
+                heartbeat.style.zIndex = '500';
+                heartbeat.style.color = '#ff1493';
+                heartbeat.style.textShadow = '0 0 20px rgba(255, 20, 147, 0.8)';
+                heartbeat.style.animation = 'heartbeat-pulse 2s ease-in-out infinite';
+                
+                document.body.appendChild(heartbeat);
+                
+                setTimeout(() => {
+                    heartbeat.remove();
+                }, 8000);
+            }, 1000);
+            
+            // Create floating hearts continuously
+            function createHeart() {
+                const container = document.getElementById('heartContainer');
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.textContent = '💕';
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                heart.style.position = 'fixed';
+                heart.style.zIndex = '600';
+                heart.style.color = '#ff1493';
+                heart.style.textShadow = '0 0 15px rgba(255, 20, 147, 0.6)';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }
+            
+            // Add Yes button click event for confetti burst
+            const yesButton = document.querySelector('button');
+            if (yesButton) {
+                yesButton.addEventListener('click', function() {
+                    console.log('Yes button clicked - creating confetti burst...');
+                    createConfettiBurst();
+                });
+            }
+            
+            // Create confetti burst on Yes button click
+            function createConfettiBurst() {
+                const confettiSymbols = ['🎉', '🎊', '✨', '💖', '💕', '🌟', '🎈', '💐'];
+                
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.textContent = confettiSymbols[Math.floor(Math.random() * confettiSymbols.length)];
+                        confetti.style.position = 'fixed';
+                        confetti.style.left = '50%';
+                        confetti.style.top = '50%';
+                        confetti.style.fontSize = (Math.random() * 20 + 25) + 'px';
+                        confetti.style.transform = 'translate(-50%, -50%) scale(0) rotate(0deg)';
+                        confetti.style.zIndex = '1000';
+                        confetti.style.transition = 'all 2s ease-out';
+                        confetti.style.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                        confetti.style.textShadow = '0 0 10px rgba(255, 255, 255, 0.5)';
+                        
+                        document.body.appendChild(confetti);
+                        
+                        // Random direction burst
+                        const angle = (Math.PI * 2 * i) / 30;
+                        const distance = 200 + Math.random() * 100;
+                        const x = Math.cos(angle) * distance;
+                        const y = Math.sin(angle) * distance;
+                        
+                        setTimeout(() => {
+                            confetti.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(1) rotate(${Math.random() * 720}deg)`;
+                            confetti.style.opacity = '1';
+                        }, 100);
+                        
+                        setTimeout(() => {
+                            confetti.style.transform = `translate(calc(-50% + ${x * 1.5}px), calc(-50% + ${y * 1.5}px)) scale(0.5) rotate(${Math.random() * 720}deg)`;
+                            confetti.style.opacity = '0';
+                        }, 1500);
+                        
+                        setTimeout(() => {
+                            confetti.remove();
+                        }, 2000);
+                    }, i * 50);
+                }
+                
+                // Create success message
+                setTimeout(() => {
+                    const message = document.createElement('div');
+                    message.textContent = '🎉 She said YES! 🎉';
+                    message.style.position = 'fixed';
+                    message.style.left = '50%';
+                    message.style.top = '40%';
+                    message.style.transform = 'translate(-50%, -50%) scale(0)';
+                    message.style.fontSize = '36px';
+                    message.style.fontWeight = 'bold';
+                    message.style.color = '#ff1493';
+                    message.style.textShadow = '0 0 30px rgba(255, 20, 147, 0.8)';
+                    message.style.zIndex = '1001';
+                    message.style.transition = 'all 1s ease-out';
+                    message.style.textAlign = 'center';
+                    
+                    document.body.appendChild(message);
+                    
+                    setTimeout(() => {
+                        message.style.transform = 'translate(-50%, -50%) scale(1)';
+                        message.style.opacity = '1';
+                    }, 100);
+                    
+                    setTimeout(() => {
+                        message.remove();
+                    }, 3000);
+                }, 500);
+            }
+            
+            // Start animations
+            setInterval(createHeart, 800);
+        }
+        
+        // Add typewriter effect to proposal text
+        function addTypewriterEffect() {
+            const proposalText = document.querySelector('.proposal-question');
+            if (proposalText) {
+                proposalText.classList.add('typewriter-text');
+            }
+        }
+        
+        // Initial proposal magic burst
+        setTimeout(createProposalMagic, 1000);
+        setTimeout(addTypewriterEffect, 1500);
+    </script>
+</body>
+</html>
